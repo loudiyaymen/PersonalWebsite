@@ -2,7 +2,7 @@
 
 import { useRef, useCallback } from "react";
 
-const CHARS = "!<>-_\\/[]{}—=+*^?#";
+const CHARS = "!<>-_\\/[]{}=+*^?#";
 
 interface ScrambleLinkProps {
   href: string;

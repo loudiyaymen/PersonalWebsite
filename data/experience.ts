@@ -9,7 +9,7 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
-    date: "2025 — PRESENT",
+    date: "2025 — MAY 2026",
     company: "Algonquin College",
     role: "Full Stack Developer",
     location: "Ottawa, ON",
@@ -22,7 +22,7 @@ export const experience: ExperienceEntry[] = [
     tech: ["REACT NATIVE", "NODE.JS", "EXPRESS", "POSTGRESQL", "POSTGIS", "PRISMA ORM", "DOCKER"],
   },
   {
-    date: "SEP 2025 — PRESENT",
+    date: "SEP 2025 — MAY 2026",
     company: "Algonquin College",
     role: "Professor Assistant",
     location: "Ottawa, ON",

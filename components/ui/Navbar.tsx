@@ -42,7 +42,11 @@ export default function Navbar() {
 
   const scrollTo = (id: string) => {
     setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const el = document.getElementById(id);
+    if (!el) return;
+    const NAV_H = 80; // nav 64px + 16px breathing room
+    const top = el.getBoundingClientRect().top + window.scrollY - NAV_H;
+    window.scrollTo({ top, behavior: "smooth" });
   };
 
   return (
