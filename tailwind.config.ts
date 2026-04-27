@@ -9,8 +9,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        bg: "var(--bg)",
+        "bg-card": "var(--bg-card)",
+        primary: "var(--text-primary)",
+        muted: "var(--text-muted)",
+        accent: "var(--accent)",
+        border: "var(--border)",
+      },
+      fontFamily: {
+        sans: ["var(--sans)"],
+        mono: ["var(--mono)"],
+      },
+      transitionDuration: {
+        t: "140ms",
+      },
+      maxWidth: {
+        content: "900px",
+        section: "1100px",
       },
     },
   },
