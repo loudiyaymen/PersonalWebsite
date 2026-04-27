@@ -20,6 +20,25 @@ const config: Config = {
         sans: ["var(--sans)"],
         mono: ["var(--mono)"],
       },
+      fontSize: {
+        "11": ["11px", { lineHeight: "1.4" }],
+        "13": ["13px", { lineHeight: "1.5" }],
+        "15": ["15px", { lineHeight: "1.6" }],
+        "22": ["22px", { lineHeight: "1.4" }],
+        hero: [
+          "clamp(56px,11vw,152px)",
+          { lineHeight: "0.92", letterSpacing: "-0.04em" },
+        ],
+      },
+      letterSpacing: {
+        hero: "-0.04em",
+        heading: "-0.02em",
+        subheading: "-0.01em",
+        "mono-sm": "0.08em",
+        mono: "0.12em",
+        "mono-lg": "0.14em",
+        "mono-xl": "0.16em",
+      },
       transitionDuration: {
         t: "140ms",
       },
