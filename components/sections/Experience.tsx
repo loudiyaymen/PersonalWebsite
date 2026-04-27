@@ -1,3 +1,139 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
+import { experience, type ExperienceEntry } from "@/data/experience";
+import Tag from "@/components/ui/Tag";
+
+const FADE_UP: Variants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+const BODY: Variants = {
+  hidden: { opacity: 0, height: 0 },
+  visible: { opacity: 1, height: "auto", transition: { duration: 0.18, ease: "easeOut" } },
+  exit:   { opacity: 0, height: 0,    transition: { duration: 0.14, ease: "easeIn"  } },
+};
+
+function ExperienceRow({
+  entry,
+  isOpen,
+  onToggle,
+}: {
+  entry: ExperienceEntry;
+  isOpen: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <div className="border-b border-border">
+      {/* Header row */}
+      <button
+        className="grid w-full text-left py-5 gap-6 items-center transition-colors duration-t hover:text-primary group
+                   [grid-template-columns:80px_1fr_auto_14px]
+                   max-md:[grid-template-columns:1fr_14px]"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+      >
+        <span className="font-mono text-11 uppercase tracking-mono text-muted max-md:col-span-1">
+          {entry.date}
+        </span>
+
+        <span
+          className={[
+            "font-sans font-bold text-lg transition-colors duration-t max-md:col-start-1",
+            isOpen ? "text-accent" : "text-primary group-hover:text-accent",
+          ].join(" ")}
+        >
+          {entry.company}
+        </span>
+
+        <span className="font-mono text-11 uppercase tracking-mono text-muted max-md:col-span-full max-md:row-start-2">
+          {entry.role}
+        </span>
+
+        {/* Caret */}
+        <span
+          aria-hidden="true"
+          className={[
+            "font-mono text-xs text-muted text-center transition-all duration-t",
+            isOpen ? "rotate-45 text-accent" : "",
+          ].join(" ")}
+        >
+          +
+        </span>
+      </button>
+
+      {/* Expandable body */}
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            key="body"
+            variants={BODY}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="overflow-hidden"
+          >
+            <div className="pb-7 pl-[104px] grid gap-5 max-md:pl-0">
+              {entry.bullets.length > 0 && (
+                <ul className="m-0 p-0 list-none flex flex-col gap-1.5">
+                  {entry.bullets.map((b, i) => (
+                    <li key={i} className="relative pl-[18px] text-15 text-primary leading-relaxed">
+                      <span className="absolute left-0 text-muted select-none" aria-hidden="true">—</span>
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {entry.tech.length > 0 && (
+                <div className="flex flex-wrap gap-x-3.5 gap-y-2">
+                  {entry.tech.map((t) => (
+                    <Tag key={t}>{t}</Tag>
+                  ))}
+                </div>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export default function Experience() {
-  return null;
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
+
+  const toggle = (i: number) => setOpenIdx((prev) => (prev === i ? null : i));
+
+  return (
+    <motion.section
+      id="experience"
+      variants={FADE_UP}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.12 }}
+      className="max-w-section mx-auto px-10 py-30 border-t border-border max-sm:px-5 max-sm:py-20"
+    >
+      {/* Section header */}
+      <div className="flex items-baseline justify-between border-b border-border pb-4 mb-12">
+        <h2 className="font-sans font-bold text-2xl tracking-subheading text-primary m-0">
+          Experience
+        </h2>
+        <span className="font-mono text-11 uppercase tracking-mono-xl text-muted">/ 02</span>
+      </div>
+
+      {/* Timeline */}
+      <div className="border-t border-border">
+        {experience.map((entry, i) => (
+          <ExperienceRow
+            key={i}
+            entry={entry}
+            isOpen={openIdx === i}
+            onToggle={() => toggle(i)}
+          />
+        ))}
+      </div>
+    </motion.section>
+  );
 }
