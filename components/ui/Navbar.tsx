@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 const NAV_LINKS = [
   { id: "about",      label: "ABOUT" },
@@ -66,9 +67,19 @@ export default function Navbar() {
           scrolled ? "nav-scrolled" : "",
         ].join(" ")}
       >
-        <span className="font-sans font-medium text-sm tracking-subheading text-primary pointer-events-auto select-none">
-          AYMEN&nbsp;LOUDIY
-        </span>
+        <div className="flex items-center gap-2.5 pointer-events-auto select-none">
+          <Image
+            src="/logo.png"
+            alt="Aymen Loudiy"
+            width={28}
+            height={28}
+            className="rounded-sm"
+            priority
+          />
+          <span className="font-sans font-medium text-sm tracking-subheading text-primary">
+            AYMEN&nbsp;LOUDIY
+          </span>
+        </div>
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-7 pointer-events-auto">
