@@ -111,10 +111,10 @@ export default function Skills() {
               key={i}
               x1={l.x1} y1={l.y1}
               x2={l.x2} y2={l.y2}
-              stroke="#4a7fa5"
               strokeWidth={1}
               strokeDasharray="2 4"
               opacity={0.3}
+              style={{ stroke: "var(--accent)" }}
             />
           ))}
         </svg>

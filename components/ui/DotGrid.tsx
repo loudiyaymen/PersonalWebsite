@@ -19,6 +19,11 @@ export default function DotGrid() {
     const container = containerRef.current;
     if (!container) return;
 
+    const style = getComputedStyle(document.documentElement);
+    const cBorder   = style.getPropertyValue("--border").trim();
+    const cDotHover = style.getPropertyValue("--dot-hover").trim();
+    const cAccent   = style.getPropertyValue("--accent").trim();
+
     function build() {
       if (!container) return;
       if (window.innerWidth < 768) { container.innerHTML = ""; dotsRef.current = []; return; }
@@ -38,7 +43,7 @@ export default function DotGrid() {
           span.style.cssText =
             `position:absolute;left:${x}px;top:${y}px;` +
             `width:${DOT_SIZE}px;height:${DOT_SIZE}px;` +
-            `background:#2a2a2a;border-radius:50%;opacity:0.55;` +
+            `background:${cBorder};border-radius:50%;opacity:0.55;` +
             `will-change:opacity,background-color;` +
             `transition:opacity 120ms linear,background-color 120ms linear;` +
             `pointer-events:none;`;
@@ -59,10 +64,10 @@ export default function DotGrid() {
         if (dist2 < RADIUS_SQ) {
           const t = 1 - dist2 / RADIUS_SQ;
           d.el.style.opacity = (0.55 + t * 0.45).toFixed(2);
-          d.el.style.backgroundColor = t > 0.7 ? "#4a7fa5" : "#3a3a3a";
+          d.el.style.backgroundColor = t > 0.7 ? cAccent : cDotHover;
         } else {
           d.el.style.opacity = "0.55";
-          d.el.style.backgroundColor = "#2a2a2a";
+          d.el.style.backgroundColor = cBorder;
         }
       }
     }
