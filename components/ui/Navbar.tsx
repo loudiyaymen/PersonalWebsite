@@ -13,8 +13,9 @@ const NAV_LINKS = [
 type SectionId = (typeof NAV_LINKS)[number]["id"];
 
 export default function Navbar() {
-  const [active, setActive]     = useState<SectionId | "">("");
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [active,    setActive]    = useState<SectionId | "">("");
+  const [menuOpen,  setMenuOpen]  = useState(false);
+  const [scrolled,  setScrolled]  = useState(false);
 
   useEffect(() => {
     const els = NAV_LINKS
@@ -35,6 +36,13 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
     const collapse = () => { if (window.innerWidth >= 768) setMenuOpen(false); };
     window.addEventListener("resize", collapse);
     return () => window.removeEventListener("resize", collapse);
@@ -44,7 +52,7 @@ export default function Navbar() {
     setMenuOpen(false);
     const el = document.getElementById(id);
     if (!el) return;
-    const NAV_H = 80; // nav 64px + 16px breathing room
+    const NAV_H = 80;
     const top = el.getBoundingClientRect().top + window.scrollY - NAV_H;
     window.scrollTo({ top, behavior: "smooth" });
   };
@@ -52,7 +60,12 @@ export default function Navbar() {
   return (
     <nav aria-label="Primary" className="fixed inset-x-0 top-0 z-50 pointer-events-none">
       {/* Bar */}
-      <div className="flex items-center justify-between h-16 px-10 max-sm:h-14 max-sm:px-5">
+      <div
+        className={[
+          "flex items-center justify-between h-16 px-10 max-sm:h-14 max-sm:px-5 transition-all duration-300",
+          scrolled ? "nav-scrolled" : "",
+        ].join(" ")}
+      >
         <span className="font-sans font-medium text-sm tracking-subheading text-primary pointer-events-auto select-none">
           AYMEN&nbsp;LOUDIY
         </span>
@@ -84,7 +97,7 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile dropdown — no full-screen overlay */}
+      {/* Mobile dropdown */}
       {menuOpen && (
         <div className="md:hidden pointer-events-auto bg-bg border-t border-border px-5 pb-4 flex flex-col">
           {NAV_LINKS.map(({ id, label }) => (

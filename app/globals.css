@@ -18,6 +18,7 @@
   --accent: #4a7fa5;
   --border: #2a2a2a;
   --dot-hover: #3a3a3a;
+  --bg-rgb: 14, 14, 14;
   --sans: "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: "Departure Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --t: 140ms ease;
@@ -29,6 +30,13 @@ html.light {
   --text-primary: #0e0e0e;
   --text-muted: #888785;
   --border: #d4d3cf;
+  --bg-rgb: 245, 244, 240;
+}
+
+.nav-scrolled {
+  background: rgba(var(--bg-rgb), 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 *,

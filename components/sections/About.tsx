@@ -30,27 +30,30 @@ export default function About() {
         <h2 className="font-sans font-bold text-2xl tracking-subheading text-primary m-0">
           About
         </h2>
-        <span className="font-mono text-11 uppercase tracking-mono-xl text-muted">/ 01</span>
+        <span className="font-mono text-11 uppercase tracking-mono-xl text-muted">
+          / 01
+        </span>
       </motion.div>
 
       {/* Content — text column + vertical rule */}
       <motion.div
         variants={ITEM}
         className="grid gap-16 max-sm:grid-cols-1 max-sm:gap-8"
-        style={{ gridTemplateColumns: "minmax(0,600px) 1fr" }}
+        style={{ gridTemplateColumns: "minmax(0,800px) 1fr" }}
       >
-        <div className="font-sans text-22 leading-normal text-primary max-sm:text-lg">
+        <div className="font-sans text-22 leading-normal text-primary max-sm:text-lg my-10">
           <p className="m-0">
-            I build the unglamorous parts of software: the schedulers, the queues, the
-            things that have to keep working when no one&rsquo;s looking.
+            I build the unglamorous parts of software: the schedulers, the
+            queues, the things that have to keep working when no one&rsquo;s
+            looking.
           </p>
           <p className="mt-5 m-0">
-            Most of my time is spent in Rust and TypeScript, on systems where correctness
-            compounds.
+            Most of my time is spent in Rust and TypeScript, on systems where
+            correctness compounds.
           </p>
           <p className="mt-5 m-0">
-            I care about precision over performance theater, and tools that respect the
-            people using them.
+            I care about precision over performance theater, and tools that
+            respect the people using them.
           </p>
         </div>
 

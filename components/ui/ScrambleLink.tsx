@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useCallback } from "react";
+import { useRef, useCallback, useState } from "react";
 
 const CHARS = "!<>-_\\/[]{}=+*^?#";
 
@@ -9,11 +9,13 @@ interface ScrambleLinkProps {
   label: string;
   value: string;
   external?: boolean;
+  copyValue?: string;
 }
 
-export default function ScrambleLink({ href, label, value, external }: ScrambleLinkProps) {
+export default function ScrambleLink({ href, label, value, external, copyValue }: ScrambleLinkProps) {
   const valRef    = useRef<HTMLSpanElement>(null);
   const abortRef  = useRef<(() => void) | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const scramble = useCallback(() => {
     if (abortRef.current) abortRef.current();
@@ -57,18 +59,23 @@ export default function ScrambleLink({ href, label, value, external }: ScrambleL
     if (valRef.current) valRef.current.textContent = value;
   }, [value]);
 
-  return (
-    <a
-      href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      onMouseEnter={scramble}
-      onMouseLeave={reset}
-      className="grid items-center gap-6 py-5 border-b border-border transition-colors duration-t hover:border-accent group
-                 [grid-template-columns:100px_1fr_auto]
-                 first:border-t
-                 max-sm:[grid-template-columns:80px_1fr_auto] max-sm:gap-3"
-    >
+  const handleCopy = useCallback((e: React.MouseEvent) => {
+    if (!copyValue) return;
+    e.preventDefault();
+    navigator.clipboard.writeText(copyValue).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }, [copyValue]);
+
+  const sharedClass =
+    "grid items-center gap-6 py-5 border-b border-border transition-colors duration-t hover:border-accent group " +
+    "[grid-template-columns:100px_1fr_auto] " +
+    "first:border-t " +
+    "max-sm:[grid-template-columns:80px_1fr_auto] max-sm:gap-3";
+
+  const content = (
+    <>
       <span className="font-mono text-11 uppercase tracking-mono-lg text-muted">
         {label}
       </span>
@@ -82,8 +89,34 @@ export default function ScrambleLink({ href, label, value, external }: ScrambleL
         aria-hidden="true"
         className="font-mono text-11 text-muted transition-all duration-t group-hover:text-accent group-hover:translate-x-1"
       >
-        →
+        {copied ? "✓" : "→"}
       </span>
+    </>
+  );
+
+  if (copyValue) {
+    return (
+      <button
+        onClick={handleCopy}
+        onMouseEnter={scramble}
+        onMouseLeave={reset}
+        className={sharedClass + " w-full text-left cursor-pointer"}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      onMouseEnter={scramble}
+      onMouseLeave={reset}
+      className={sharedClass}
+    >
+      {content}
     </a>
   );
 }

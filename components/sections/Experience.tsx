@@ -33,33 +33,46 @@ function ExperienceRow({
   return (
     <div className="border-b border-border">
       <button
-        className="grid w-full text-left py-5 gap-6 items-center transition-colors duration-t hover:text-primary group
-                   [grid-template-columns:80px_1fr_auto_14px]
-                   max-md:[grid-template-columns:1fr_14px]"
+        className="grid w-full text-left py-5 gap-6 items-start transition-colors duration-t hover:text-primary group
+                   [grid-template-columns:100px_1fr_auto_14px]
+                   max-md:[grid-template-columns:1fr_14px] max-md:gap-3"
         onClick={onToggle}
         aria-expanded={isOpen}
       >
-        <span className="font-mono text-11 uppercase tracking-mono text-muted max-md:col-span-1">
+        {/* Date */}
+        <span className="font-mono text-11 uppercase tracking-mono text-muted pt-1 max-md:hidden">
           {entry.date}
         </span>
 
-        <span
-          className={[
-            "font-sans font-bold text-lg transition-colors duration-t max-md:col-start-1",
-            isOpen ? "text-accent" : "text-primary group-hover:text-accent",
-          ].join(" ")}
-        >
-          {entry.company}
+        {/* Company + Role stacked */}
+        <div className="flex flex-col gap-1">
+          <span
+            className={[
+              "font-sans font-bold text-lg transition-colors duration-t",
+              isOpen ? "text-accent" : "text-primary group-hover:text-accent",
+            ].join(" ")}
+          >
+            {entry.company}
+          </span>
+          <span className="font-mono text-11 uppercase tracking-mono text-muted">
+            {entry.role}
+          </span>
+          {/* Date visible only on mobile, shown below role */}
+          <span className="md:hidden font-mono text-11 uppercase tracking-mono text-muted mt-0.5">
+            {entry.date}
+          </span>
+        </div>
+
+        {/* Location */}
+        <span className="font-mono text-11 uppercase tracking-mono text-muted pt-1 max-md:hidden">
+          {entry.location}
         </span>
 
-        <span className="font-mono text-11 uppercase tracking-mono text-muted max-md:col-span-full max-md:row-start-2">
-          {entry.role}
-        </span>
-
+        {/* Caret */}
         <span
           aria-hidden="true"
           className={[
-            "font-mono text-xs text-muted text-center transition-all duration-t",
+            "font-mono text-xs text-muted text-center transition-all duration-t self-start mt-1",
             isOpen ? "rotate-45 text-accent" : "",
           ].join(" ")}
         >
@@ -77,7 +90,7 @@ function ExperienceRow({
             exit="exit"
             className="overflow-hidden"
           >
-            <div className="pb-7 pl-[104px] grid gap-5 max-md:pl-0">
+            <div className="pb-7 pl-[124px] grid gap-5 max-md:pl-0">
               {entry.bullets.length > 0 && (
                 <ul className="m-0 p-0 list-none flex flex-col gap-1.5">
                   {entry.bullets.map((b, i) => (

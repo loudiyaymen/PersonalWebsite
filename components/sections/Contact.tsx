@@ -15,15 +15,16 @@ const ITEM: Variants = {
 
 const LINKS = [
   {
-    label:    "Email",
-    value:    "loudiyaymendev@gmail.com",
-    href:     "mailto:loudiyaymendev@gmail.com",
-    external: false,
+    label:     "Email",
+    value:     "loudiyaymendev@gmail.com",
+    href:      "",
+    external:  false,
+    copyValue: "loudiyaymendev@gmail.com",
   },
   {
     label:    "GitHub",
-    value:    "github.com/aymenloudiy",
-    href:     "https://github.com/aymenloudiy",
+    value:    "github.com/loudiyaymen",
+    href:     "https://github.com/loudiyaymen",
     external: true,
   },
   {
@@ -32,7 +33,7 @@ const LINKS = [
     href:     "https://linkedin.com/in/aymen-loudiy",
     external: true,
   },
-] as const;
+];
 
 export default function Contact() {
   return (
@@ -62,6 +63,7 @@ export default function Contact() {
               label={l.label}
               value={l.value}
               external={l.external}
+              copyValue={"copyValue" in l ? l.copyValue : undefined}
             />
           </motion.div>
         ))}

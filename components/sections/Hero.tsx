@@ -11,7 +11,10 @@ export default function Hero() {
       <div className="relative z-[2]">
         {/* Availability status */}
         <div className="flex items-center gap-2.5 mb-7">
-          <span className="w-1.5 h-1.5 bg-accent flex-shrink-0" aria-hidden="true" />
+          <span
+            className="w-1.5 h-1.5 bg-accent flex-shrink-0"
+            aria-hidden="true"
+          />
           <span className="font-mono text-11 uppercase tracking-mono-xl text-muted">
             Available&nbsp;·&nbsp;Q3&nbsp;·&nbsp;2026
           </span>
@@ -25,7 +28,7 @@ export default function Hero() {
         </h1>
 
         {/* Role descriptor */}
-        <p className="font-mono text-13 uppercase tracking-mono-xl text-muted mt-7 m-0">
+        <p className="font-mono text-13 uppercase tracking-mono-xl text-muted mt-14 m-0">
           Software&nbsp;Engineer&nbsp;&nbsp;/&nbsp;&nbsp;Systems&nbsp;·&nbsp;Distributed&nbsp;·&nbsp;Tooling
         </p>
       </div>
