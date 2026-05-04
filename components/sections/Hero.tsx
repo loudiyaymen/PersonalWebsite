@@ -9,17 +9,6 @@ export default function Hero() {
       <DotGrid />
 
       <div className="relative z-[2]">
-        {/* Availability status */}
-        <div className="flex items-center gap-2.5 mb-7">
-          <span
-            className="w-1.5 h-1.5 bg-accent flex-shrink-0"
-            aria-hidden="true"
-          />
-          <span className="font-mono text-11 uppercase tracking-mono-xl text-muted">
-            Available&nbsp;·&nbsp;Q3&nbsp;·&nbsp;2026
-          </span>
-        </div>
-
         {/* Name */}
         <h1 className="font-sans font-black text-hero text-primary m-0">
           Aymen

@@ -15,6 +15,7 @@ export interface ProjectEntry {
 }
 
 export const projects: ProjectEntry[] = [
+  // ── Featured (shown by default) ─────────────────────────────────────────
   {
     num: "01",
     slug: "algonquingo",
@@ -60,11 +61,27 @@ export const projects: ProjectEntry[] = [
   },
   {
     num: "04",
+    slug: "micromaestro",
+    title: "Micromaestro",
+    meta: "Go · gRPC · React",
+    desc: "Lightweight supply chain orchestration tool with a rule-based decision engine inspired by Kinaxis Maestro.",
+    tech: ["GO", "REACT", "TYPESCRIPT"],
+    body: [
+      "Rule-based decision engine evaluates inventory conditions (low stock + long lead time) and triggers automated replenishment orders.",
+      "Go + gRPC backend communicates with a React + TypeScript dashboard via Protocol Buffers; supports CSV/JSON inventory ingestion.",
+      "Scenario simulation module for what-if analysis; in-memory data store with a planned PostgreSQL migration.",
+    ],
+    links: [{ label: "GITHUB ↗", href: "https://github.com/loudiyaymen/micromaestro" }],
+  },
+
+  // ── Extended (revealed on Show More) ────────────────────────────────────
+  {
+    num: "05",
     slug: "ai-novel-translator",
     title: "AI Novel Translator",
     meta: "Full-stack · Node.js · OpenAI",
     desc: "Full-stack platform for 200+ novels with OpenAI-powered translation and a 500-term translation memory.",
-    tech: ["NODE.JS", "EXPRESS.JS", "OPENAI API", "POSTGRESQL"],
+    tech: ["NODE.JS", "EXPRESS.JS", "POSTGRESQL"],
     body: [
       "Full-stack platform for 200+ novels with OpenAI-powered translation (+60% throughput).",
       "500-term translation memory system improved accuracy by ~40%.",
@@ -73,7 +90,7 @@ export const projects: ProjectEntry[] = [
     links: [{ label: "GITHUB ↗", href: "https://github.com/loudiyaymen/NovelTranslationIdea" }],
   },
   {
-    num: "05",
+    num: "06",
     slug: "mbti-city-matcher",
     title: "MBTI City Matcher",
     meta: "React · Supabase · TypeScript",
@@ -85,20 +102,6 @@ export const projects: ProjectEntry[] = [
       "Framer Motion animations for smooth quiz transitions and result reveals.",
     ],
     links: [{ label: "GITHUB ↗", href: "https://github.com/loudiyaymen/MBTI-city-matcher" }],
-  },
-  {
-    num: "06",
-    slug: "micromaestro",
-    title: "Micromaestro",
-    meta: "Go · gRPC · React",
-    desc: "Lightweight supply chain orchestration tool with a rule-based decision engine inspired by Kinaxis Maestro.",
-    tech: ["GO", "GRPC", "REACT", "TYPESCRIPT"],
-    body: [
-      "Rule-based decision engine evaluates inventory conditions (low stock + long lead time) and triggers automated replenishment orders.",
-      "Go + gRPC backend communicates with a React + TypeScript dashboard via Protocol Buffers; supports CSV/JSON inventory ingestion.",
-      "Scenario simulation module for what-if analysis; in-memory data store with a planned PostgreSQL migration.",
-    ],
-    links: [{ label: "GITHUB ↗", href: "https://github.com/loudiyaymen/micromaestro" }],
   },
   {
     num: "07",
@@ -114,4 +117,48 @@ export const projects: ProjectEntry[] = [
     ],
     links: [{ label: "GITHUB ↗", href: "https://github.com/loudiyaymen/word-weaver" }],
   },
+  {
+    num: "08",
+    slug: "heas-website",
+    title: "HEAS Architecture Website",
+    meta: "React · TypeScript · Tailwind CSS",
+    desc: "Production architecture portfolio with 20+ dynamic routes, custom masonry galleries, and sub-2s load times for 300+ high-res assets.",
+    tech: ["REACT", "TYPESCRIPT", "TAILWIND CSS"],
+    body: [
+      "Delivered a production platform with 20+ dynamic routes, custom masonry galleries, and sub-2s load times for 300+ high-res assets.",
+      "Architected routing and data models that reduced future content-section development time by ~60%.",
+      "Deployed to Vercel with automated CI; optimized image loading pipeline for an architecture portfolio with large visual assets.",
+    ],
+    links: [{ label: "GITHUB ↗", href: "https://github.com/loudiyaymen/heas-website" }],
+  },
+  {
+    num: "09",
+    slug: "vps-monitor",
+    title: "VPS Monitor",
+    meta: "Go · CLI",
+    desc: "Lightweight system health monitoring CLI with ANSI color-coded CPU and RAM reports.",
+    tech: ["GO"],
+    body: [
+      "Real-time CPU and virtual memory snapshots with dynamic timestamping per report.",
+      "ANSI color-coded terminal output: green (healthy), yellow (warning), red (critical) based on configurable load thresholds.",
+      "Minimal dependencies; runs on Linux and macOS with a single go run command.",
+    ],
+    links: [{ label: "GITHUB ↗", href: "https://github.com/loudiyaymen/vps-monitor" }],
+  },
+  {
+    num: "10",
+    slug: "mini-grep",
+    title: "minigrep",
+    meta: "Rust",
+    desc: "Command-line file search tool built following The Rust Programming Language — pattern matching with case-insensitive search support.",
+    tech: ["RUST"],
+    body: [
+      "Command-line file search utility implementing the minigrep project from The Rust Programming Language.",
+      "Supports case-sensitive and case-insensitive pattern matching across arbitrary text files.",
+      "Demonstrates idiomatic Rust: error handling with Result, environment variable configuration, and unit testing.",
+    ],
+    links: [{ label: "GITHUB ↗", href: "https://github.com/loudiyaymen/mini-grep" }],
+  },
 ];
+
+export const FEATURED_COUNT = 4;

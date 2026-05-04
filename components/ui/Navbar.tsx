@@ -21,10 +21,15 @@ export default function Navbar() {
   const [active,   setActive]   = useState<SectionId | "">("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isLight,  setIsLight]  = useState(false);
+
+  useEffect(() => {
+    // Sync with theme applied by the inline FOUC-prevention script
+    setIsLight(document.documentElement.classList.contains("light"));
+  }, []);
 
   useEffect(() => {
     if (!isHome) return;
-
     const els = NAV_LINKS
       .map(({ id }) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -37,13 +42,11 @@ export default function Navbar() {
       },
       { rootMargin: "-40% 0px -55% 0px", threshold: 0 },
     );
-
     els.forEach((s) => io.observe(s));
     return () => io.disconnect();
   }, [isHome]);
 
   useEffect(() => {
-    // Reset active highlight when leaving home
     if (!isHome) setActive("");
   }, [isHome]);
 
@@ -72,6 +75,14 @@ export default function Navbar() {
     }
   };
 
+  const toggleTheme = () => {
+    const next = !isLight;
+    setIsLight(next);
+    document.documentElement.classList.toggle("light", next);
+    localStorage.setItem("theme", next ? "light" : "dark");
+    window.dispatchEvent(new CustomEvent("theme-change"));
+  };
+
   return (
     <nav aria-label="Primary" className="fixed inset-x-0 top-0 z-50 pointer-events-none">
       {/* Bar */}
@@ -81,21 +92,15 @@ export default function Navbar() {
           scrolled ? "nav-scrolled" : "",
         ].join(" ")}
       >
+        {/* Logo + name */}
         <div className="flex items-center gap-2.5 pointer-events-auto select-none">
-          <Image
-            src="/logo.png"
-            alt="Aymen Loudiy"
-            width={28}
-            height={28}
-            className="rounded-sm"
-            priority
-          />
+          <Image src="/logo.png" alt="Aymen Loudiy" width={28} height={28} className="rounded-sm" priority />
           <span className="font-sans font-medium text-sm tracking-subheading text-primary">
             AYMEN&nbsp;LOUDIY
           </span>
         </div>
 
-        {/* Desktop links */}
+        {/* Desktop links + theme toggle */}
         <div className="hidden md:flex items-center gap-7 pointer-events-auto">
           {NAV_LINKS.map(({ id, label }) => (
             <button
@@ -109,6 +114,13 @@ export default function Navbar() {
               {label}
             </button>
           ))}
+          <button
+            onClick={toggleTheme}
+            aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
+            className="font-mono text-11 uppercase tracking-mono text-muted hover:text-primary transition-colors duration-t"
+          >
+            {isLight ? "[ DARK ]" : "[ LIGHT ]"}
+          </button>
         </div>
 
         {/* Mobile toggle */}
@@ -139,6 +151,12 @@ export default function Navbar() {
               {label}
             </button>
           ))}
+          <button
+            onClick={() => { toggleTheme(); setMenuOpen(false); }}
+            className="font-mono text-11 uppercase tracking-mono text-left py-3 text-muted hover:text-primary transition-colors duration-t"
+          >
+            {isLight ? "[ DARK ]" : "[ LIGHT ]"}
+          </button>
         </div>
       )}
     </nav>

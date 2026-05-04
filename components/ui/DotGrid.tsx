@@ -2,12 +2,21 @@
 
 import { useEffect, useRef } from "react";
 
-const DOT_GAP    = 28;
-const DOT_SIZE   = 2;
-const RADIUS     = 140;
-const RADIUS_SQ  = RADIUS * RADIUS;
+const DOT_GAP   = 28;
+const DOT_SIZE  = 2;
+const RADIUS    = 140;
+const RADIUS_SQ = RADIUS * RADIUS;
 
 interface Dot { el: HTMLSpanElement; x: number; y: number }
+
+function readColors() {
+  const s = getComputedStyle(document.documentElement);
+  return {
+    cBorder:   s.getPropertyValue("--border").trim(),
+    cDotHover: s.getPropertyValue("--dot-hover").trim(),
+    cAccent:   s.getPropertyValue("--accent").trim(),
+  };
+}
 
 export default function DotGrid() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -19,13 +28,13 @@ export default function DotGrid() {
     const container = containerRef.current;
     if (!container) return;
 
-    const style = getComputedStyle(document.documentElement);
-    const cBorder   = style.getPropertyValue("--border").trim();
-    const cDotHover = style.getPropertyValue("--dot-hover").trim();
-    const cAccent   = style.getPropertyValue("--accent").trim();
+    // Mutable colors — refreshed on build() and theme-change
+    let colors = readColors();
 
     function build() {
       if (!container) return;
+      colors = readColors();
+
       if (window.innerWidth < 768) { container.innerHTML = ""; dotsRef.current = []; return; }
 
       container.innerHTML = "";
@@ -43,7 +52,7 @@ export default function DotGrid() {
           span.style.cssText =
             `position:absolute;left:${x}px;top:${y}px;` +
             `width:${DOT_SIZE}px;height:${DOT_SIZE}px;` +
-            `background:${cBorder};border-radius:50%;opacity:0.55;` +
+            `background:${colors.cBorder};border-radius:50%;opacity:0.55;` +
             `will-change:opacity,background-color;` +
             `transition:opacity 120ms linear,background-color 120ms linear;` +
             `pointer-events:none;`;
@@ -64,10 +73,10 @@ export default function DotGrid() {
         if (dist2 < RADIUS_SQ) {
           const t = 1 - dist2 / RADIUS_SQ;
           d.el.style.opacity = (0.55 + t * 0.45).toFixed(2);
-          d.el.style.backgroundColor = t > 0.7 ? cAccent : cDotHover;
+          d.el.style.backgroundColor = t > 0.7 ? colors.cAccent : colors.cDotHover;
         } else {
           d.el.style.opacity = "0.55";
-          d.el.style.backgroundColor = cBorder;
+          d.el.style.backgroundColor = colors.cBorder;
         }
       }
     }
@@ -89,11 +98,14 @@ export default function DotGrid() {
     hero?.addEventListener("mousemove", onMove);
     hero?.addEventListener("mouseleave", onLeave);
     window.addEventListener("resize", build);
+    // Rebuild with fresh CSS vars whenever the theme toggles
+    window.addEventListener("theme-change", build);
 
     return () => {
       hero?.removeEventListener("mousemove", onMove);
       hero?.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("resize", build);
+      window.removeEventListener("theme-change", build);
     };
   }, []);
 

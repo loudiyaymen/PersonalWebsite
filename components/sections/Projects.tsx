@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
-import { projects, type ProjectEntry } from "@/data/projects";
+import { projects, FEATURED_COUNT, type ProjectEntry } from "@/data/projects";
 import Tag from "@/components/ui/Tag";
 
 const SECTION: Variants = {
@@ -49,6 +50,9 @@ function ProjectCard({ project }: { project: ProjectEntry }) {
 }
 
 export default function Projects() {
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? projects : projects.slice(0, FEATURED_COUNT);
+
   return (
     <motion.section
       id="projects"
@@ -72,12 +76,23 @@ export default function Projects() {
         className="grid gap-px bg-border border border-border max-sm:grid-cols-1"
         style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}
       >
-        {projects.map((p) => (
+        {visible.map((p) => (
           <motion.div key={p.slug} variants={ITEM}>
             <ProjectCard project={p} />
           </motion.div>
         ))}
       </div>
+
+      {!showAll && projects.length > FEATURED_COUNT && (
+        <motion.div variants={ITEM} className="flex justify-center mt-8">
+          <button
+            onClick={() => setShowAll(true)}
+            className="font-mono text-11 uppercase tracking-mono text-muted border border-border px-6 py-2.5 hover:text-primary hover:border-accent transition-colors duration-t"
+          >
+            Show {projects.length - FEATURED_COUNT} more projects
+          </button>
+        </motion.div>
+      )}
     </motion.section>
   );
 }

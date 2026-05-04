@@ -30,7 +30,13 @@ html.light {
   --text-primary: #0e0e0e;
   --text-muted: #888785;
   --border: #d4d3cf;
+  --dot-hover: #b8b6b0;
   --bg-rgb: 245, 244, 240;
+}
+
+/* Tech badge icons that use a forced light fill colour need to be darkened in light mode */
+html.light img[data-muted] {
+  filter: invert(1);
 }
 
 .nav-scrolled {

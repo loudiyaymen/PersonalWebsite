@@ -1,6 +1,8 @@
 // CDN icon URLs for technologies used across projects.
-// devicons: colored brand icons (good for well-known tech)
-// simpleicons: monochrome, use /{hex} suffix to force a visible color on dark bg
+// devicons: coloured brand icons — work on both dark and light backgrounds.
+// simpleicons (SI): monochrome SVGs. Append /{hex} to force a fill colour.
+//   Icons tagged with e8e6e0 appear light on dark bg; the CSS rule
+//   `html.light img[data-muted]` inverts them for light mode.
 
 const DI = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
 const SI = "https://cdn.simpleicons.org";
@@ -22,8 +24,7 @@ export const TECH_ICONS: Record<string, string> = {
   "NODE.JS":        `${DI}/nodejs/nodejs-original.svg`,
   "EXPRESS":        `${SI}/express/e8e6e0`,
   "EXPRESS.JS":     `${SI}/express/e8e6e0`,
-  "BUN":            `${SI}/bun`,
-  "GRPC":           `${SI}/grpc/e8e6e0`,
+  "BUN":            `${SI}/bun/C17B22`,
 
   // ── Desktop ────────────────────────────────────────────────────────────
   "TAURI":          `${SI}/tauri`,
@@ -38,9 +39,6 @@ export const TECH_ICONS: Record<string, string> = {
   "PRISMA ORM":     `${SI}/prisma/e8e6e0`,
   "DRIZZLE ORM":    `${SI}/drizzle`,
   "SUPABASE":       `${DI}/supabase/supabase-original.svg`,
-
-  // ── AI / Cloud ─────────────────────────────────────────────────────────
-  "OPENAI API":     `${SI}/openai/e8e6e0`,
 
   // ── Infrastructure ─────────────────────────────────────────────────────
   "DOCKER":         `${DI}/docker/docker-original.svg`,

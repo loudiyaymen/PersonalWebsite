@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/data/projects";
-import { TECH_ICONS } from "@/data/tech-icons";
+import TechBadge from "@/components/ui/TechBadge";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -19,28 +19,6 @@ export async function generateMetadata({
     title: `${project.title} — Aymen Loudiy`,
     description: project.desc,
   };
-}
-
-function TechBadge({ tech }: { tech: string }) {
-  const iconUrl = TECH_ICONS[tech];
-  return (
-    <div className="flex items-center gap-2 py-1.5 px-3 border border-border transition-colors duration-t hover:border-accent group">
-      {iconUrl && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={iconUrl}
-          alt=""
-          width={16}
-          height={16}
-          className="object-contain flex-shrink-0"
-          aria-hidden="true"
-        />
-      )}
-      <span className="font-mono text-11 uppercase tracking-mono text-muted group-hover:text-primary transition-colors duration-t">
-        {tech}
-      </span>
-    </div>
-  );
 }
 
 export default function ProjectPage({ params }: { params: { slug: string } }) {
@@ -88,7 +66,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
         <div className="border-t border-border mt-10 mb-8" />
 
-        {/* Tech stack */}
+        {/* Tech stack with logos */}
         <div>
           <span className="font-mono text-11 uppercase tracking-mono-lg text-muted block mb-5">
             Tech Stack
