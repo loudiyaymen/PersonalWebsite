@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 
 const NAV_LINKS = [
@@ -14,11 +15,16 @@ const NAV_LINKS = [
 type SectionId = (typeof NAV_LINKS)[number]["id"];
 
 export default function Navbar() {
-  const [active,    setActive]    = useState<SectionId | "">("");
-  const [menuOpen,  setMenuOpen]  = useState(false);
-  const [scrolled,  setScrolled]  = useState(false);
+  const pathname  = usePathname();
+  const isHome    = pathname === "/";
+
+  const [active,   setActive]   = useState<SectionId | "">("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    if (!isHome) return;
+
     const els = NAV_LINKS
       .map(({ id }) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -34,7 +40,12 @@ export default function Navbar() {
 
     els.forEach((s) => io.observe(s));
     return () => io.disconnect();
-  }, []);
+  }, [isHome]);
+
+  useEffect(() => {
+    // Reset active highlight when leaving home
+    if (!isHome) setActive("");
+  }, [isHome]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -49,13 +60,16 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", collapse);
   }, []);
 
-  const scrollTo = (id: string) => {
+  const handleNavClick = (id: string) => {
     setMenuOpen(false);
-    const el = document.getElementById(id);
-    if (!el) return;
-    const NAV_H = 80;
-    const top = el.getBoundingClientRect().top + window.scrollY - NAV_H;
-    window.scrollTo({ top, behavior: "smooth" });
+    if (isHome) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top, behavior: "smooth" });
+    } else {
+      window.location.href = `/#${id}`;
+    }
   };
 
   return (
@@ -86,7 +100,7 @@ export default function Navbar() {
           {NAV_LINKS.map(({ id, label }) => (
             <button
               key={id}
-              onClick={() => scrollTo(id)}
+              onClick={() => handleNavClick(id)}
               className={[
                 "font-mono text-11 uppercase tracking-mono transition-colors duration-t",
                 active === id ? "text-accent" : "text-muted hover:text-primary",
@@ -114,7 +128,7 @@ export default function Navbar() {
           {NAV_LINKS.map(({ id, label }) => (
             <button
               key={id}
-              onClick={() => scrollTo(id)}
+              onClick={() => handleNavClick(id)}
               className={[
                 "font-mono text-11 uppercase tracking-mono text-left py-3 border-b transition-colors duration-t",
                 active === id

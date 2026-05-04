@@ -5,6 +5,7 @@ export interface ProjectLink {
 
 export interface ProjectEntry {
   num: string;
+  slug: string;
   title: string;
   meta: string;
   desc: string;
@@ -16,6 +17,22 @@ export interface ProjectEntry {
 export const projects: ProjectEntry[] = [
   {
     num: "01",
+    slug: "algonquingo",
+    title: "AlgonquinGO",
+    meta: "React Native · Node.js · PostGIS",
+    desc: "Cross-platform iOS/Android campus navigation and SOS app with indoor routing, real-time emergency dispatch, and a PostGIS geospatial backend.",
+    tech: ["REACT NATIVE", "NODE.JS", "EXPRESS", "POSTGRESQL", "POSTGIS", "PRISMA ORM", "DOCKER"],
+    body: [
+      "Architected a cross-platform iOS/Android campus navigation & SOS app with indoor routing and real-time emergency dispatch over WebSocket.",
+      "Built a Dijkstra-based pathfinding engine over a 2D Cartesian graph to compute optimized multi-floor routes in under 50ms.",
+      "Designed a PostGIS geospatial backend in Docker for efficient spatial querying; secured admin dashboard with role-based access control.",
+      "Awarded 2nd place out of 100+ participants in an Algonquin College project competition.",
+    ],
+    links: [{ label: "GITHUB ↗", href: "https://github.com/Student-Algonquin-Mobile-Safety" }],
+  },
+  {
+    num: "02",
+    slug: "payroll-export-mapping-tool",
     title: "Payroll Export & Mapping Tool",
     meta: "Rust · Tauri · TypeScript",
     desc: "Validated and mapped 30,000+ payroll rows to ERP-compatible CSV/Excel, cutting prep time by 70–85%.",
@@ -25,14 +42,15 @@ export const projects: ProjectEntry[] = [
       "Configurable SFTP routing for one-click multi-directory distribution of 3+ payroll file types.",
       "Eliminated 100% of repetitive manual edits via automated debit/credit balancing.",
     ],
-    links: [{ label: "DEMO ↗", href: "https://tinyurl.com/3nzux97y" }],
+    links: [],
   },
   {
-    num: "02",
+    num: "03",
+    slug: "vaultsync",
     title: "VaultSync",
     meta: "Encrypted file transfer · Rust",
     desc: "Automated encrypted file transfer with real-time folder monitoring and AES-256-GCM encryption.",
-    tech: ["RUST", "AES-256-GCM", "SFTP"],
+    tech: ["RUST"],
     body: [
       "Automated encrypted file transfer with real-time folder monitoring and AES-256-GCM encryption.",
       "Custom encrypted format with embedded metadata; 100% test correctness across all file types.",
@@ -41,7 +59,8 @@ export const projects: ProjectEntry[] = [
     links: [{ label: "GITHUB ↗", href: "https://github.com/loudiyaymen/VaultSync" }],
   },
   {
-    num: "03",
+    num: "04",
+    slug: "ai-novel-translator",
     title: "AI Novel Translator",
     meta: "Full-stack · Node.js · OpenAI",
     desc: "Full-stack platform for 200+ novels with OpenAI-powered translation and a 500-term translation memory.",
@@ -54,7 +73,8 @@ export const projects: ProjectEntry[] = [
     links: [{ label: "GITHUB ↗", href: "https://github.com/loudiyaymen/NovelTranslationIdea" }],
   },
   {
-    num: "04",
+    num: "05",
+    slug: "mbti-city-matcher",
     title: "MBTI City Matcher",
     meta: "React · Supabase · TypeScript",
     desc: "Personality quiz that maps MBTI types to real cities worldwide using a custom scoring algorithm.",
@@ -67,28 +87,30 @@ export const projects: ProjectEntry[] = [
     links: [{ label: "GITHUB ↗", href: "https://github.com/loudiyaymen/MBTI-city-matcher" }],
   },
   {
-    num: "05",
+    num: "06",
+    slug: "micromaestro",
     title: "Micromaestro",
     meta: "Go · gRPC · React",
     desc: "Lightweight supply chain orchestration tool with a rule-based decision engine inspired by Kinaxis Maestro.",
-    tech: ["GO", "GRPC", "REACT", "TYPESCRIPT", "PROTOCOL BUFFERS"],
+    tech: ["GO", "GRPC", "REACT", "TYPESCRIPT"],
     body: [
-      "Rule-based decision engine evaluates inventory conditions and triggers automated replenishment orders.",
-      "Go + gRPC backend communicates with a React + TypeScript dashboard via Protocol Buffers.",
-      "In-memory data store with a planned PostgreSQL migration; designed as a learning-grade Maestro prototype.",
+      "Rule-based decision engine evaluates inventory conditions (low stock + long lead time) and triggers automated replenishment orders.",
+      "Go + gRPC backend communicates with a React + TypeScript dashboard via Protocol Buffers; supports CSV/JSON inventory ingestion.",
+      "Scenario simulation module for what-if analysis; in-memory data store with a planned PostgreSQL migration.",
     ],
     links: [{ label: "GITHUB ↗", href: "https://github.com/loudiyaymen/micromaestro" }],
   },
   {
-    num: "06",
+    num: "07",
+    slug: "word-weaver",
     title: "Word Weaver",
-    meta: "Bun · Drizzle ORM · React",
-    desc: "Full-stack writing tool with a Bun backend, Drizzle ORM schema migrations, and Docker Compose dev environment.",
-    tech: ["BUN", "DRIZZLE ORM", "REACT", "TYPESCRIPT", "DOCKER"],
+    meta: "Bun · Elysia · pgvector",
+    desc: "Full-stack writing tool with a Bun/Elysia backend, Drizzle ORM, BullMQ job queues, and pgvector for semantic search.",
+    tech: ["BUN", "DRIZZLE ORM", "REACT", "TYPESCRIPT", "DOCKER", "REDIS"],
     body: [
-      "Monorepo architecture with a Bun + Drizzle ORM backend and a React + Vite frontend.",
-      "Schema-first database design with Drizzle migrations; Docker Compose for reproducible local development.",
-      "TypeScript throughout for end-to-end type safety across the frontend/backend boundary.",
+      "Bun + Elysia backend with Drizzle ORM for schema-first database design and migrations.",
+      "BullMQ + Redis for background job processing; pgvector extension for semantic vector search over user content.",
+      "Docker Compose for fully containerized local development; React + Vite frontend with TypeScript throughout.",
     ],
     links: [{ label: "GITHUB ↗", href: "https://github.com/loudiyaymen/word-weaver" }],
   },
