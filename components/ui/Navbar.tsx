@@ -21,7 +21,7 @@ export default function Navbar() {
   const [active,   setActive]   = useState<SectionId | "">("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isLight,  setIsLight]  = useState(false);
+  const [isLight,  setIsLight]  = useState(true);
 
   useEffect(() => {
     // Sync with theme applied by the inline FOUC-prevention script

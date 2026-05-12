@@ -29,7 +29,7 @@ export default function RootLayout({
         {/* Runs synchronously before first paint to prevent flash of wrong theme */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}`,
+            __html: `try{if(localStorage.getItem('theme')!=='dark')document.documentElement.classList.add('light')}catch(e){}`,
           }}
         />
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />

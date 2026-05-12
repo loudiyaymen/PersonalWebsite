@@ -43,17 +43,36 @@ export default function About() {
       >
         <div className="font-sans text-22 leading-normal text-primary max-sm:text-lg my-10">
           <p className="m-0">
-            I build the unglamorous parts of software: the schedulers, the
-            queues, the things that have to keep working when no one&rsquo;s
-            looking.
+            I build the parts of software no one names a product after: the job
+            queues, the file processors, the pipelines that have to stay correct
+            at 3am when no one&rsquo;s watching. Not because it&rsquo;s
+            glamorous, but because it&rsquo;s where correctness actually matters.
           </p>
           <p className="mt-5 m-0">
-            Most of my time is spent in Rust and TypeScript, on systems where
-            correctness compounds.
+            My background spans full-stack product work and lower-level systems.
+            I&rsquo;ve shipped production React Native apps with real-time
+            emergency dispatch, written Rust tooling for payroll processing at
+            scale, and designed geospatial backends that route people across
+            multi-floor buildings in under 50ms. The common thread is caring
+            about what happens at the edges: when data is malformed, when the
+            network drops, when someone actually needs the thing to work.
           </p>
           <p className="mt-5 m-0">
-            I care about precision over performance theater, and tools that
-            respect the people using them.
+            I work mostly in Rust, TypeScript, and Go. I reach for Rust when
+            correctness is non-negotiable: memory safety without a GC,
+            zero-cost abstractions, and a type system that makes illegal states
+            unrepresentable. TypeScript for the interface layer. Go when I want
+            something fast to write and faster to run.
+          </p>
+          <p className="mt-5 m-0">
+            I care about precision over performance theater. Most software
+            isn&rsquo;t slow because of bad algorithms. It&rsquo;s slow because
+            of unclear contracts between layers, avoidable allocations, and work
+            that never needed to happen. I&rsquo;d rather spend an hour
+            understanding a system than a day optimizing the wrong thing.
+          </p>
+          <p className="mt-5 m-0 text-muted">
+            Based in Ottawa.&ensp;Open to remote.
           </p>
         </div>
 

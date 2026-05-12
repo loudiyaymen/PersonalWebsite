@@ -76,8 +76,18 @@ export default function Projects() {
         className="grid gap-px bg-border border border-border max-sm:grid-cols-1"
         style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}
       >
-        {visible.map((p) => (
-          <motion.div key={p.slug} variants={ITEM}>
+        {visible.map((p, i) => (
+          <motion.div
+            key={p.slug}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{
+              duration: 0.4,
+              ease: "easeOut",
+              delay: i < FEATURED_COUNT ? i * 0.08 : (i - FEATURED_COUNT) * 0.06,
+            }}
+          >
             <ProjectCard project={p} />
           </motion.div>
         ))}
