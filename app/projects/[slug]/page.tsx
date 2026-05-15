@@ -46,9 +46,22 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <h1 className="font-display font-bold text-4xl text-primary m-0 mb-3 max-sm:text-3xl">
           {project.title}
         </h1>
-        <span className="font-mono text-11 uppercase tracking-mono text-muted">
-          {project.meta}
-        </span>
+        <div className="flex items-center gap-6 flex-wrap">
+          <span className="font-mono text-11 uppercase tracking-mono text-muted">
+            {project.meta}
+          </span>
+          {project.links.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-11 uppercase tracking-mono text-accent hover:text-primary transition-colors duration-t"
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
 
         <div className="border-t border-border mt-10 mb-10" />
 
@@ -78,25 +91,6 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           </div>
         </div>
 
-        {/* Links */}
-        {project.links.length > 0 && (
-          <>
-            <div className="border-t border-border mt-10 mb-8" />
-            <div className="flex flex-wrap gap-4">
-              {project.links.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-11 uppercase tracking-mono text-muted border border-border px-4 py-2 hover:text-primary hover:border-accent transition-colors duration-t"
-                >
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          </>
-        )}
 
       </section>
     </main>
