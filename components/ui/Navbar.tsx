@@ -24,8 +24,7 @@ export default function Navbar() {
   const [isLight,  setIsLight]  = useState(true);
 
   useEffect(() => {
-    // Sync with theme applied by the inline FOUC-prevention script
-    setIsLight(document.documentElement.classList.contains("light"));
+    setIsLight(document.documentElement.getAttribute("data-theme") === "light");
   }, []);
 
   useEffect(() => {
@@ -78,7 +77,7 @@ export default function Navbar() {
   const toggleTheme = () => {
     const next = !isLight;
     setIsLight(next);
-    document.documentElement.classList.toggle("light", next);
+    document.documentElement.setAttribute("data-theme", next ? "light" : "dark");
     localStorage.setItem("theme", next ? "light" : "dark");
     window.dispatchEvent(new CustomEvent("theme-change"));
   };
@@ -94,7 +93,7 @@ export default function Navbar() {
       >
         {/* Logo + name */}
         <div className="flex items-center gap-2.5 pointer-events-auto select-none">
-          <Image src="/logo.png" alt="Aymen Loudiy" width={28} height={28} className="rounded-sm" priority />
+          <Image src="/logo.png" alt="Aymen Loudiy" width={28} height={28} priority />
           <span className="font-sans font-medium text-sm tracking-subheading text-primary">
             AYMEN&nbsp;LOUDIY
           </span>
@@ -108,7 +107,9 @@ export default function Navbar() {
               onClick={() => handleNavClick(id)}
               className={[
                 "font-mono text-11 uppercase tracking-mono transition-colors duration-t",
-                active === id ? "text-accent" : "text-muted hover:text-primary",
+                active === id
+                  ? "text-accent [text-shadow:0_0_12px_var(--accent-glow)]"
+                  : "text-muted hover:text-primary",
               ].join(" ")}
             >
               {label}

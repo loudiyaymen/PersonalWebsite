@@ -10,7 +10,7 @@ export default function Hero() {
 
       <div className="relative z-[2]">
         {/* Name */}
-        <h1 className="font-sans font-black text-hero text-primary m-0">
+        <h1 className="font-mono font-bold text-hero text-primary m-0">
           Aymen
           <br />
           Loudiy.

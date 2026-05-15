@@ -2,40 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: "Departure Mono";
-  src: url("/fonts/DepartureMono-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap');
 
 :root {
-  --bg: #0e0e0e;
-  --bg-card: #141414;
-  --text-primary: #e8e6e0;
-  --text-muted: #666560;
-  --accent: #4a7fa5;
-  --border: #2a2a2a;
-  --dot-hover: #3a3a3a;
-  --bg-rgb: 14, 14, 14;
-  --sans: "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif;
-  --mono: "Departure Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --t: 140ms ease;
+  --bg: #0a0f1a;
+  --bg-card: #111827;
+  --text-primary: #f1f5f9;
+  --text-muted: #64748b;
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.20);
+  --border: #1e293b;
+  --dot-hover: #1e4a6e;
+  --bg-rgb: 10, 15, 26;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --t: 200ms ease-out;
 }
 
-html.light {
-  --bg: #f5f4f0;
-  --bg-card: #eeede9;
-  --text-primary: #0e0e0e;
-  --text-muted: #888785;
-  --border: #d4d3cf;
-  --dot-hover: #b8b6b0;
-  --bg-rgb: 245, 244, 240;
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --dot-hover: #bad5e8;
+  --accent-glow: transparent;
+  --bg-rgb: 248, 250, 252;
 }
 
 /* Tech badge icons that use a forced light fill colour need to be darkened in light mode */
-html.light img[data-muted] {
+[data-theme="light"] img[data-muted] {
   filter: invert(1);
 }
 
@@ -49,6 +45,7 @@ html.light img[data-muted] {
 *::before,
 *::after {
   box-sizing: border-box;
+  border-radius: 0 !important;
 }
 
 html {
@@ -60,7 +57,7 @@ body {
   color: var(--text-primary);
   font-family: var(--sans);
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -83,4 +80,15 @@ button {
   border: 0;
   padding: 0;
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

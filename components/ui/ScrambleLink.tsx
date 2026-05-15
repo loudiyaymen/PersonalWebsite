@@ -81,7 +81,7 @@ export default function ScrambleLink({ href, label, value, external, copyValue }
       </span>
       <span
         ref={valRef}
-        className="font-mono text-sm tracking-mono text-primary transition-colors duration-t group-hover:text-accent"
+        className="font-sans text-sm text-primary transition-colors duration-t group-hover:text-accent"
       >
         {value}
       </span>
