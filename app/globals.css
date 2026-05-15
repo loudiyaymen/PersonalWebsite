@@ -5,33 +5,37 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap');
 
 :root {
-  --bg: #0c0a08;
-  --bg-card: #151108;
-  --text-primary: #efe9df;
+  --bg: #faf6ef;
+  --bg-card: #f3eee5;
+  --text-primary: #1c1612;
   --text-muted: #7b7068;
   --accent: #e8923a;
-  --accent-glow: rgba(232, 146, 58, 0.18);
-  --border: #27201a;
-  --dot-hover: #5c3a1e;
-  --bg-rgb: 12, 10, 8;
+  --accent-glow: rgba(232, 146, 58, 0.22);
+  --border: #ddd5c8;
+  --dot-hover: #d4a87a;
+  --bg-rgb: 250, 246, 239;
   --display: "Fraunces", Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --t: 180ms ease-out;
 }
 
-[data-theme="light"] {
-  --bg: #faf6ef;
-  --bg-card: #f3eee5;
-  --text-primary: #1c1612;
+[data-theme="dark"] {
+  --bg: #0c0a08;
+  --bg-card: #151108;
+  --text-primary: #efe9df;
   --text-muted: #7b7068;
-  --border: #ddd5c8;
-  --dot-hover: #d4a87a;
-  --bg-rgb: 250, 246, 239;
-  --accent-glow: rgba(232, 146, 58, 0.22);
+  --accent-glow: rgba(232, 146, 58, 0.18);
+  --border: #27201a;
+  --dot-hover: #5c3a1e;
+  --bg-rgb: 12, 10, 8;
 }
 
-[data-theme="light"] img[data-muted] {
+img[data-muted] {
   filter: invert(1);
+}
+
+[data-theme="dark"] img[data-muted] {
+  filter: none;
 }
 
 .nav-scrolled {
