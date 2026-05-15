@@ -15,10 +15,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const project = projects.find((p) => p.slug === params.slug);
   if (!project) return {};
-  return {
-    title: `${project.title} — Aymen Loudiy`,
-    description: project.desc,
-  };
+  return { title: `${project.title} — Aymen Loudiy`, description: project.desc };
 }
 
 export default function ProjectPage({ params }: { params: { slug: string } }) {
@@ -26,72 +23,92 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   if (!project) notFound();
 
   return (
-    <main className="min-h-screen">
-      <section className="max-w-section mx-auto px-10 pt-32 pb-24 max-sm:px-5 max-sm:pt-24 max-sm:pb-16">
+    <main className="min-h-screen pt-16">
+      {/* Subtle top orb */}
+      <div
+        aria-hidden="true"
+        className="fixed top-0 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
+        style={{
+          background: "var(--orb-violet)",
+          filter: "blur(120px)",
+          transform: "translate(30%, -30%)",
+        }}
+      />
 
-        {/* Top row: back link + project number */}
-        <div className="flex items-center justify-between mb-10">
+      <section className="relative z-10 max-w-section mx-auto px-6 md:px-10 pt-16 pb-24">
+        {/* Back + number */}
+        <div className="flex items-center justify-between mb-12">
           <Link
             href="/#projects"
-            className="font-mono text-11 uppercase tracking-mono text-muted hover:text-primary transition-colors duration-t"
+            className="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-sm font-sans text-muted hover:text-primary transition-colors duration-200"
           >
-            ← BACK
+            ← Back
           </Link>
-          <span className="font-mono text-11 uppercase tracking-mono text-muted">
-            PROJECT · {project.num}
+          <span className="text-xs font-sans text-muted glass px-3 py-1.5 rounded-full">
+            Project · {project.num}
           </span>
         </div>
 
-        {/* Title + meta */}
-        <h1 className="font-display font-bold text-4xl text-primary m-0 mb-3 max-sm:text-3xl">
-          {project.title}
-        </h1>
-        <div className="flex items-center gap-6 flex-wrap">
-          <span className="font-mono text-11 uppercase tracking-mono text-muted">
-            {project.meta}
-          </span>
-          {project.links.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-11 uppercase tracking-mono text-accent hover:text-primary transition-colors duration-t"
-            >
-              {l.label}
-            </a>
-          ))}
-        </div>
-
-        <div className="border-t border-border mt-10 mb-10" />
-
-        {/* Body bullets */}
-        <ul className="m-0 p-0 list-none flex flex-col gap-3 max-w-[700px]">
-          {project.body.map((b, i) => (
-            <li key={i} className="relative pl-5 text-15 text-primary leading-relaxed">
-              <span className="absolute left-0 text-muted select-none" aria-hidden="true">
-                /
-              </span>
-              {b}
-            </li>
-          ))}
-        </ul>
-
-        <div className="border-t border-border mt-10 mb-8" />
-
-        {/* Tech stack with logos */}
-        <div>
-          <span className="font-mono text-11 uppercase tracking-mono-lg text-muted block mb-5">
-            Tech Stack
-          </span>
-          <div className="flex flex-wrap gap-2">
-            {project.tech.map((t) => (
-              <TechBadge key={t} tech={t} />
+        {/* Title block */}
+        <div className="mb-10">
+          <h1 className="font-display font-bold text-4xl md:text-5xl gradient-text inline-block mb-3 leading-tight">
+            {project.title}
+          </h1>
+          <div className="flex items-center gap-5 flex-wrap mt-3">
+            <span className="text-sm font-sans text-muted">{project.meta}</span>
+            {project.links.map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-sans font-medium text-accent hover:text-primary transition-colors duration-200"
+              >
+                {l.label}
+              </a>
             ))}
           </div>
         </div>
 
+        {/* Glass content card */}
+        <div className="glass rounded-glass p-8 md:p-10 max-w-[800px]">
+          {/* Gradient top strip */}
+          <div
+            aria-hidden="true"
+            className="absolute top-0 left-0 right-0 h-[2px] rounded-t-glass"
+            style={{ background: "var(--accent-gradient)" }}
+          />
 
+          <ul className="flex flex-col gap-4 mb-10">
+            {project.body.map((b, i) => (
+              <li key={i} className="relative pl-6 text-[15px] font-sans text-primary leading-relaxed">
+                <span
+                  className="absolute left-0 top-[0.5em] w-2 h-2 rounded-full shrink-0"
+                  style={{ background: "var(--accent-gradient)" }}
+                  aria-hidden="true"
+                />
+                {b}
+              </li>
+            ))}
+          </ul>
+
+          <div
+            className="h-px mb-7 opacity-30"
+            style={{ background: "var(--accent-gradient)" }}
+            aria-hidden="true"
+          />
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted font-sans mb-4">
+              Tech Stack
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {project.tech.map((t) => (
+                <TechBadge key={t} tech={t} />
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
     </main>
   );

@@ -1,39 +1,25 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { fadeUp, STAGGER } from "@/lib/motion";
 
 function Orb({ className }: { className: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`absolute rounded-full pointer-events-none ${className}`}
-    />
-  );
+  return <div aria-hidden="true" className={`absolute rounded-full pointer-events-none ${className}`} />;
 }
 
 export default function Hero() {
   const reduce = useReducedMotion();
-
-  const item = {
-    hidden:  { opacity: 0, y: reduce ? 0 : 28, filter: reduce ? "none" : "blur(10px)" },
-    visible: { opacity: 1, y: 0, filter: "blur(0px)",
-               transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-  };
-  const container = {
-    hidden:  {},
-    visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
-  };
+  const item   = fadeUp(reduce);
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden pt-16">
-      {/* Atmospheric orbs */}
       <Orb className="orb-a w-[520px] h-[520px] top-[8%] left-[-8%] blur-[130px] bg-[var(--orb-violet)]" />
       <Orb className="orb-b w-[420px] h-[420px] bottom-[10%] right-[-5%] blur-[110px] bg-[var(--orb-cyan)]" />
       <Orb className="orb-c w-[300px] h-[300px] top-[45%] right-[25%] blur-[90px] bg-[var(--orb-pink)]" />
 
       <div className="relative z-10 w-full max-w-section mx-auto px-6 md:px-10 py-24">
         <motion.div
-          variants={container}
+          variants={STAGGER}
           initial="hidden"
           animate="visible"
           className="max-w-content"
@@ -41,7 +27,10 @@ export default function Hero() {
           {/* Availability pill */}
           <motion.div variants={item} className="mb-8">
             <span className="inline-flex items-center gap-2.5 glass px-4 py-2 rounded-full text-sm font-sans text-muted">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" aria-hidden="true" />
+              <span
+                className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"
+                aria-hidden="true"
+              />
               Available · Q3 2026 · Ottawa, Canada
             </span>
           </motion.div>
@@ -72,8 +61,7 @@ export default function Hero() {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-sans font-semibold text-sm text-white transition-all duration-300 hover:scale-105 hover:shadow-[0_0_24px_rgba(139,92,246,0.5)]"
               style={{ background: "var(--accent-gradient)" }}
             >
-              See my work
-              <span aria-hidden="true">↓</span>
+              See my work <span aria-hidden="true">↓</span>
             </button>
             <button
               onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}

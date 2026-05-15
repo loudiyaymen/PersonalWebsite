@@ -1,63 +1,33 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { fadeUp, STAGGER } from "@/lib/motion";
 import { skills } from "@/data/skills";
 
 export default function Skills() {
   const reduce = useReducedMotion();
-
-  const container = {
-    hidden:  {},
-    visible: { transition: { staggerChildren: 0.07 } },
-  };
-
-  const item = {
-    hidden:  { opacity: 0, y: reduce ? 0 : 16, filter: reduce ? "none" : "blur(6px)" },
-    visible: { opacity: 1, y: 0, filter: "blur(0px)",
-               transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
-  };
+  const item   = fadeUp(reduce);
 
   const chip = {
     hidden:  { opacity: 0, scale: reduce ? 1 : 0.85 },
-    visible: { opacity: 1, scale: 1,
-               transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } },
+    visible: { opacity: 1, scale: 1, transition: { duration: 0.3, ease: "easeOut" as const } },
   };
 
   return (
-    <section
-      id="skills"
-      className="scroll-mt-20 max-w-section mx-auto px-6 md:px-10 py-24 md:py-32"
-    >
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.05 }}
-        variants={container}
-      >
+    <section id="skills" className="scroll-mt-20 max-w-section mx-auto px-6 md:px-10 py-24 md:py-32">
+      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }} variants={STAGGER}>
         <motion.div variants={item} className="mb-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-muted font-sans mb-2">
-            04 / Skills
-          </p>
-          <h2 className="font-display font-bold text-3xl md:text-4xl gradient-text inline-block">
-            What I work with
-          </h2>
+          <p className="text-xs font-semibold uppercase tracking-widest text-muted font-sans mb-2">04 / Skills</p>
+          <h2 className="font-display font-bold text-3xl md:text-4xl gradient-text inline-block">What I work with</h2>
         </motion.div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           {skills.map((group) => (
             <motion.div key={group.cat} variants={item} className="glass rounded-glass p-6">
-              {/* Category label with gradient underline */}
               <div className="mb-4">
-                <p className="text-xs font-semibold uppercase tracking-widest text-muted font-sans mb-2">
-                  {group.cat}
-                </p>
-                <div
-                  className="h-px w-12 rounded-full opacity-60"
-                  style={{ background: "var(--accent-gradient)" }}
-                  aria-hidden="true"
-                />
+                <p className="text-xs font-semibold uppercase tracking-widest text-muted font-sans mb-2">{group.cat}</p>
+                <div className="h-px w-12 rounded-full opacity-60" style={{ background: "var(--accent-gradient)" }} aria-hidden="true" />
               </div>
-
               <motion.div
                 variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.04 } } }}
                 className="flex flex-wrap gap-2"

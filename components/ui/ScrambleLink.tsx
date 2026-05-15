@@ -39,7 +39,7 @@ export default function ScrambleLink({ href, label, value, external, copyValue }
         else if (frame >= q.start) { out += CHARS[Math.floor(Math.random() * CHARS.length)]; }
         else                       { out += q.to; }
       }
-      el.textContent = out;
+      el!.textContent = out;
       if (done === target.length) return;
       frame++;
       requestAnimationFrame(tick);
