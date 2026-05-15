@@ -2,41 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap');
 
 :root {
-  --bg: #0a0f1a;
-  --bg-card: #111827;
-  --text-primary: #f1f5f9;
-  --text-muted: #64748b;
-  --accent: #38bdf8;
-  --accent-glow: rgba(56, 189, 248, 0.20);
-  --border: #1e293b;
-  --dot-hover: #1e4a6e;
-  --bg-rgb: 10, 15, 26;
-  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --bg: #0c0a08;
+  --bg-card: #151108;
+  --text-primary: #efe9df;
+  --text-muted: #7b7068;
+  --accent: #e8923a;
+  --accent-glow: rgba(232, 146, 58, 0.18);
+  --border: #27201a;
+  --dot-hover: #5c3a1e;
+  --bg-rgb: 12, 10, 8;
+  --display: "Fraunces", Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --t: 200ms ease-out;
+  --t: 180ms ease-out;
 }
 
 [data-theme="light"] {
-  --bg: #f8fafc;
-  --bg-card: #ffffff;
-  --text-primary: #0f172a;
-  --text-muted: #64748b;
-  --border: #e2e8f0;
-  --dot-hover: #bad5e8;
-  --accent-glow: transparent;
-  --bg-rgb: 248, 250, 252;
+  --bg: #faf6ef;
+  --bg-card: #f3eee5;
+  --text-primary: #1c1612;
+  --text-muted: #7b7068;
+  --border: #ddd5c8;
+  --dot-hover: #d4a87a;
+  --bg-rgb: 250, 246, 239;
+  --accent-glow: rgba(232, 146, 58, 0.22);
 }
 
-/* Tech badge icons that use a forced light fill colour need to be darkened in light mode */
 [data-theme="light"] img[data-muted] {
   filter: invert(1);
 }
 
 .nav-scrolled {
-  background: rgba(var(--bg-rgb), 0.88);
+  background: rgba(var(--bg-rgb), 0.90);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -55,9 +54,9 @@ html {
 body {
   background: var(--bg);
   color: var(--text-primary);
-  font-family: var(--sans);
+  font-family: var(--mono);
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;

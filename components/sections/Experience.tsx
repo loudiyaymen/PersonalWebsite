@@ -48,7 +48,7 @@ function ExperienceRow({
         <div className="flex flex-col gap-1">
           <span
             className={[
-              "font-sans font-bold text-lg transition-colors duration-t",
+              "font-display font-semibold text-lg transition-colors duration-t",
               isOpen ? "text-accent" : "text-primary group-hover:text-accent",
             ].join(" ")}
           >
@@ -131,7 +131,7 @@ export default function Experience() {
         variants={ITEM}
         className="flex items-baseline justify-between border-b border-border pb-4 mb-12 pt-6"
       >
-        <h2 className="font-sans font-bold text-2xl tracking-subheading text-primary m-0">
+        <h2 className="font-display font-bold text-2xl text-primary m-0">
           Experience
         </h2>
         <span className="font-mono text-11 uppercase tracking-mono-xl text-muted">/ 02</span>

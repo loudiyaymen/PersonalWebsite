@@ -94,8 +94,8 @@ export default function Navbar() {
         {/* Logo + name */}
         <div className="flex items-center gap-2.5 pointer-events-auto select-none">
           <Image src="/logo.png" alt="Aymen Loudiy" width={28} height={28} priority />
-          <span className="font-sans font-medium text-sm tracking-subheading text-primary">
-            AYMEN&nbsp;LOUDIY
+          <span className="font-display font-semibold text-sm text-primary">
+            Aymen Loudiy
           </span>
         </div>
 

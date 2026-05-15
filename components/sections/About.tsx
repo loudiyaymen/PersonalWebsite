@@ -27,7 +27,7 @@ export default function About() {
         variants={ITEM}
         className="flex items-baseline justify-between border-b border-border pb-4 mb-12 pt-6"
       >
-        <h2 className="font-sans font-bold text-2xl tracking-subheading text-primary m-0">
+        <h2 className="font-display font-bold text-2xl text-primary m-0">
           About
         </h2>
         <span className="font-mono text-11 uppercase tracking-mono-xl text-muted">
@@ -41,7 +41,7 @@ export default function About() {
         className="grid gap-16 max-sm:grid-cols-1 max-sm:gap-8"
         style={{ gridTemplateColumns: "minmax(0,800px) 1fr" }}
       >
-        <div className="font-sans text-22 leading-normal text-primary max-sm:text-lg my-10">
+        <div className="font-mono text-15 text-primary my-10">
           <p className="m-0">
             I build the parts of software no one names a product after: the job
             queues, the file processors, the pipelines that have to stay correct

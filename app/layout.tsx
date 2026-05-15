@@ -34,6 +34,7 @@ export default function RootLayout({
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Fonts loaded via @import in globals.css — preconnect above reduces TTFB */}
       </head>
       <body>
         <Navbar />

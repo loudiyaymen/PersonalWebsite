@@ -43,7 +43,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         </div>
 
         {/* Title + meta */}
-        <h1 className="font-sans font-bold text-4xl tracking-subheading text-primary m-0 mb-3 max-sm:text-3xl">
+        <h1 className="font-display font-bold text-4xl text-primary m-0 mb-3 max-sm:text-3xl">
           {project.title}
         </h1>
         <span className="font-mono text-11 uppercase tracking-mono text-muted">

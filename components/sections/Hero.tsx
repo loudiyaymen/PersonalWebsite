@@ -10,7 +10,7 @@ export default function Hero() {
 
       <div className="relative z-[2]">
         {/* Name */}
-        <h1 className="font-mono font-bold text-hero text-primary m-0">
+        <h1 className="font-display font-black text-hero text-primary m-0" style={{ fontVariationSettings: '"opsz" 72' }}>
           Aymen
           <br />
           Loudiy.
