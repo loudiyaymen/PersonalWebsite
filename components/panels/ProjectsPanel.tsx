@@ -87,8 +87,7 @@ export default function ProjectsPanel({ panelIdx }: Props) {
       {/* Carousel track */}
       <div
         ref={trackRef}
-        className="flex-1 flex gap-4 overflow-x-scroll no-scrollbar px-6 md:px-10 pb-10 snap-x snap-mandatory"
-        style={{ scrollPaddingLeft: "24px" }}
+        className="flex-1 flex gap-4 overflow-x-scroll no-scrollbar px-6 md:px-10 pb-10 snap-x snap-mandatory scroll-pl-6 md:scroll-pl-10"
       >
         {projects.map((p) => (
           <Link
