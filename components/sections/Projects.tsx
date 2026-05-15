@@ -20,7 +20,7 @@ function ProjectCard({ project }: { project: ProjectEntry }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group relative bg-bg border border-transparent p-8 min-h-60 flex flex-col justify-between overflow-hidden transition-colors duration-t hover:border-accent hover:z-10 max-sm:p-6"
+      className="group relative bg-bg border border-transparent pt-8 px-8 pb-10 min-h-60 flex flex-col justify-between overflow-hidden transition-colors duration-t hover:border-accent hover:z-10 max-sm:pt-6 max-sm:px-6 max-sm:pb-8"
     >
       <div className="flex flex-col gap-2.5">
         <span className="font-mono text-11 uppercase tracking-mono text-muted">
@@ -34,15 +34,17 @@ function ProjectCard({ project }: { project: ProjectEntry }) {
         </span>
       </div>
 
-      <div className="relative mt-6 h-[18px]">
+      <div className="relative mt-6 h-14">
         <div className="absolute inset-0 flex items-center gap-3.5 flex-wrap transition-all duration-t group-hover:opacity-0 group-hover:-translate-y-1">
           {project.tech.slice(0, 3).map((t) => (
             <Tag key={t}>{t}</Tag>
           ))}
         </div>
-        <div className="absolute inset-0 flex items-center font-sans text-13 text-primary opacity-0 translate-y-2 transition-all duration-t group-hover:opacity-100 group-hover:translate-y-0 pointer-events-none">
-          {project.desc}&nbsp;
-          <span className="text-accent" aria-hidden="true">→</span>
+        <div className="absolute inset-0 flex items-start pt-0.5 font-mono text-13 text-primary opacity-0 translate-y-2 transition-all duration-t group-hover:opacity-100 group-hover:translate-y-0 pointer-events-none">
+          <span>
+            {project.desc}&nbsp;
+            <span className="text-accent" aria-hidden="true">→</span>
+          </span>
         </div>
       </div>
     </Link>
