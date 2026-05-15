@@ -127,6 +127,42 @@ button {
 .orb-b { animation: drift-b 16s ease-in-out infinite; }
 .orb-c { animation: drift-c 12s ease-in-out infinite; }
 
+/* ── Panel layout ───────────────────────────────────────────────────────── */
+.panel {
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Scrollbar hide ─────────────────────────────────────────────────────── */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ── Watermark text ─────────────────────────────────────────────────────── */
+.watermark {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(100px, 24vw, 280px);
+  line-height: 0.85;
+  color: var(--text-primary);
+  opacity: 0.04;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* ── Timeline ───────────────────────────────────────────────────────────── */
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  flex-shrink: 0;
+}
+
 /* ── Reduced motion ─────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
